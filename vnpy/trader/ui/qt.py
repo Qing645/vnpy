@@ -24,7 +24,82 @@ def create_qapp(app_name: str = "VeighNa Trader") -> QtWidgets.QApplication:
     """
     # Set up dark stylesheet
     qapp: QtWidgets.QApplication = QtWidgets.QApplication(sys.argv)
-    qapp.setStyleSheet(qdarkstyle.load_stylesheet(qt_api="pyside6"))
+    
+    # Custom Modern QSS
+    MODERN_QSS = """
+    * {
+        font-family: "Inter", "Microsoft YaHei", "Arial", sans-serif;
+    }
+    
+    QWidget {
+        border-radius: 4px;
+    }
+    
+    QHeaderView::section {
+        background-color: #2D2D2D;
+        padding: 6px;
+        border: none;
+        border-bottom: 1px solid #444;
+        font-weight: bold;
+    }
+    
+    QTableWidget {
+        gridline-color: #333;
+        border: none;
+        selection-background-color: #3D3D3D;
+    }
+    
+    QPushButton {
+        padding: 6px 16px;
+        background-color: #444;
+        border: 1px solid #555;
+        border-radius: 4px;
+        min-width: 60px;
+    }
+    
+    QPushButton:hover {
+        background-color: #555;
+        border-color: #666;
+    }
+    
+    QPushButton:pressed {
+        background-color: #333;
+    }
+    
+    QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+        padding: 6px;
+        background-color: #1A1A1A;
+        border: 1px solid #444;
+        border-radius: 4px;
+    }
+    
+    QDockWidget::title {
+        background: #2D2D2D;
+        padding: 6px;
+        text-align: center;
+        border-bottom: 1px solid #444;
+    }
+    
+    QScrollBar:vertical {
+        border: none;
+        background: #1E1E1E;
+        width: 10px;
+        margin: 0px;
+    }
+    
+    QScrollBar::handle:vertical {
+        background: #444;
+        min-height: 20px;
+        border-radius: 5px;
+    }
+    
+    QScrollBar::handle:vertical:hover {
+        background: #555;
+    }
+    """
+    
+    base_ss = qdarkstyle.load_stylesheet(qt_api="pyside6")
+    qapp.setStyleSheet(base_ss + MODERN_QSS)
 
     # Set up font
     font: QtGui.QFont = QtGui.QFont(SETTINGS["font.family"], SETTINGS["font.size"])
