@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vnpy_akbao"
+version = "1.0.0"
+description = "AkShare 优先、BaoStock 托底的 vnpy 组合数据源"
+requires-python = ">=3.10"
+dependencies = ["akshare", "baostock", "vnpy"]

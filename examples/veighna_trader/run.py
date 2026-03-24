@@ -1,4 +1,10 @@
 from vnpy.event import EventEngine
+import os
+from pathlib import Path
+
+# 强制切换工作目录到项目根目录，确保 CTA 引擎能正确加载 strategies 文件夹
+script_dir = Path(__file__).parent
+os.chdir(script_dir.parent.parent)
 
 from vnpy.trader.engine import MainEngine
 from vnpy.trader.ui import MainWindow, create_qapp
