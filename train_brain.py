@@ -13,11 +13,16 @@ def train_brain():
         print(f"读取 CSV 失败: {e}")
         return
 
+    # 【核心截断：防止全集数据污染 (In-Sample Bias)】
+    # 我们强行切断 2022 年 (含) 以后的所有历史，让 AI 模型无法偷看并“记住”未来的走势
+    df['date'] = pd.to_datetime(df['date'])
+    df = df[df['date'] <= '2021-12-31'].copy()
+    
     if df.empty:
-        print("错误: CSV 数据为空！")
+        print("错误: CSV 数据截断后为空！")
         return
         
-    print(f"原始样本数: {len(df)}")
+    print(f"为防止数据窥视，训练集已严格截断至 2021-12-31，可用样本数: {len(df)}")
     
     # 2. 特征工程 (保持与策略推理端一致)
     df['returns'] = df['close'].pct_change()
